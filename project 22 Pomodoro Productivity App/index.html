@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pomodoro Productivity App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🍅 Pomodoro Productivity</h1>
+            <button id="theme-toggle">🌙</button>
+        </header>
+
+        <section class="timer-section">
+            <div class="timer-display">
+                <svg class="progress-circle" width="200" height="200">
+                    <circle cx="100" cy="100" r="90" class="bg-circle"></circle>
+                    <circle cx="100" cy="100" r="90" id="progress" class="progress-stroke"></circle>
+                </svg>
+                <div id="timer">25:00</div>
+            </div>
+            
+            <div class="controls">
+                <button id="start">▶️ Start</button>
+                <button id="pause">⏸️ Pause</button>
+                <button id="reset">🔄 Reset</button>
+            </div>
+            
+            <div id="session-type">Work Session</div>
+            <div class="pomodoro-tracker">
+                <div id="pomodoro-blocks"></div>
+                <div id="pomodoro-count">Completed: 0</div>
+            </div>
+        </section>
+
+        <section class="tasks-section">
+            <h2>📝 Tasks</h2>
+            <div class="task-input-container">
+                <input type="text" id="task-input" placeholder="Add a new task...">
+                <button id="add-task">➕</button>
+            </div>
+            <ul id="tasks-list"></ul>
+        </section>
+
+        <section class="settings-section">
+            <h2>⚙️ Settings</h2>
+            <div class="settings-grid">
+                <label>Work Duration (min): <input type="number" id="work-duration" value="25" min="1"></label>
+                <label>Short Break (min): <input type="number" id="short-break" value="5" min="1"></label>
+                <label>Long Break (min): <input type="number" id="long-break" value="15" min="1"></label>
+                <label>Pomodoros for Long Break: <input type="number" id="pomodoro-target" value="4" min="1"></label>
+            </div>
+            <button id="save-settings">💾 Save Settings</button>
+        </section>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
